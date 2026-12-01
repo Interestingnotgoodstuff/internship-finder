@@ -70,6 +70,7 @@ companies:
   - {name: "U.S. Bank", category: "Commercial / Corporate Banking", ats: phenom, host: careers.usbank.com}
 
   # ---------- Private credit / investing ----------
+  - {name: "State Street", category: "Private Credit / Investing", ats: workday, tenant: statestreet, wd: wd1, site: Global}
   - {name: "PGIM", category: "Private Credit / Investing", ats: workday, tenant: pru, wd: wd5, site: PGIM_Careers}
   - {name: "Apollo", category: "Private Credit / Investing", ats: workday, tenant: athene, wd: wd5, site: nonpubapollocareersite}
   - {name: "Blackstone", category: "Private Credit / Investing", ats: workday, tenant: blackstone, wd: wd1, site: Blackstone_Campus_Careers}
