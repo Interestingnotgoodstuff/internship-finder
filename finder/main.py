@@ -48,6 +48,7 @@ NON_US = re.compile(
     r"belgium|brussels|italy|austria|vienna|czech|prague|hungary|budapest|romania|greece|turkey|istanbul|"
     r"israel|tel aviv|saudi|riyadh|qatar|doha|abu dhabi|uae|egypt|south africa|johannesburg|nigeria|"
     r"kenya|argentina|buenos aires|chile|santiago|colombia|bogota|peru|lima|new zealand|auckland|"
+    r"canary wharf|knutsford|manchester|northampton|nottingham|birmingham|leeds|bristol|glasgow|belfast|cardiff|, eng\b|"
     r"pakistan|bangladesh|sri lanka|portugal|lisbon|scotland|edinburgh|glasgow|bahrain|kuwait|\bbr\b", re.I)
 
 

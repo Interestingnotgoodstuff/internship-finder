@@ -93,3 +93,9 @@ def test_is_us():
                 "Warsaw, Mazovia, Poland", "Taipei, Taiwan, Taiwan", "Stockholm, Stockholm County, Sweden",
                 "London", ", Finland", "Virtual, BR", "Seoul The Executive Centre", "Copenhagen, Capital Region, Denmark"]:
         assert not is_us(loc), loc
+
+
+def test_uk_sites_not_us():
+    from finder.main import is_us
+    for loc in ["Canary Wharf, 1 Churchill Place", "Knutsford, Radbroke Hall", "Nottingham,  Eng", "Manchester, 4 Piccadilly Place"]:
+        assert not is_us(loc), loc

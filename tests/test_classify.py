@@ -84,3 +84,8 @@ def test_associate_phd_offcycle_and_past_year_are_not_eligible():
               "Strategic Partners Off Cycle Intern (London)"]:
         assert eligibility(t, "")[0] == "Not eligible", t
     assert eligibility("2027 Summer Analyst - Corporate Banking", "")[0] != "Not eligible"
+
+
+def test_underclass_titles_not_eligible():
+    from finder.classify import eligibility
+    assert eligibility("Commercial Credit Analyst Internship - Minneapolis, MN (Summer 2027)- Rising Juniors", "")[0] == "Not eligible"

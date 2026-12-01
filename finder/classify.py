@@ -172,6 +172,8 @@ def eligibility(title: str, text: str) -> tuple[str, str]:
     # Hard exclusions from the title.
     if re.search(r"(summer|senior) associate|\bmba\b", t):
         return "Not eligible", "MBA / associate-level role"
+    if re.search(r"rising (sophomore|junior)s?\b|\bfreshm[ae]n\b|sophomore", t):
+        return "Not eligible", "For underclassmen (rising sophomores/juniors)"
     if re.search(r"\bph\.?d\b|master'?s|graduate student|\bjd\b|law student", t):
         return "Not eligible", "For PhD / master's / law students"
     if re.search(r"off[- ]cycle|\b(6|9|six|nine)[- ]month|co-?op\b|placement year|industrial placement", t):
