@@ -82,6 +82,7 @@ companies:
   - {name: "Corient", category: "Financial Sales", ats: workday, tenant: ci, wd: wd3, site: CORIENT_EXTERNAL_CAREER-SITE}
   - {name: "FHLBank Dallas", category: "Markets / Trading", ats: workday, tenant: fhlb, wd: wd1, site: FHLB_Careers}
   - {name: "JLL", category: "Real Estate", ats: workday, tenant: jll, wd: wd1, site: jllcareers}
+  - {name: "Northmarq", category: "Real Estate", ats: greenhouse, token: northmarq}
   - {name: "Marsh McLennan", category: "Investment Banking", ats: workday, tenant: mmc, wd: wd1, site: MMC}
   - {name: "BDO Capital Advisors", category: "Investment Banking", ats: oracle, host: ebqb.fa.us2.oraclecloud.com, site: CX_1001}
   - {name: "RBC Capital Markets", category: "Investment Banking", ats: workday, tenant: rbc, wd: wd3, site: RBCEARLYTALENT1}
