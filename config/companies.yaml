@@ -79,6 +79,13 @@ companies:
   - {name: "DTCC", category: "Corporate Finance", ats: oracle, host: ebxr.fa.us2.oraclecloud.com, site: CX_1}
   - {name: "Ally Financial", category: "Corporate Finance", ats: workday, tenant: ally, wd: wd1, site: Ally}
 
+  - {name: "Corient", category: "Financial Sales", ats: workday, tenant: ci, wd: wd3, site: CORIENT_EXTERNAL_CAREER-SITE}
+  - {name: "FHLBank Dallas", category: "Markets / Trading", ats: workday, tenant: fhlb, wd: wd1, site: FHLB_Careers}
+  - {name: "JLL", category: "Real Estate", ats: workday, tenant: jll, wd: wd1, site: jllcareers}
+  - {name: "Marsh McLennan", category: "Investment Banking", ats: workday, tenant: mmc, wd: wd1, site: MMC}
+  - {name: "BDO Capital Advisors", category: "Investment Banking", ats: oracle, host: ebqb.fa.us2.oraclecloud.com, site: CX_1001}
+  - {name: "RBC Capital Markets", category: "Investment Banking", ats: workday, tenant: rbc, wd: wd3, site: RBCEARLYTALENT1}
+
   # ---------- Private credit / investing ----------
   - {name: "State Street", category: "Private Credit / Investing", ats: workday, tenant: statestreet, wd: wd1, site: Global}
   - {name: "PGIM", category: "Private Credit / Investing", ats: workday, tenant: pru, wd: wd5, site: PGIM_Careers}
