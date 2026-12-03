@@ -32,6 +32,10 @@ NON_FINANCE_STRONG = re.compile(
     r"multimedia|graphic|human resources|marketing|communications|ux|nurs\w*|pharmac\w*)\b", re.I)
 NON_FINANCE_WEAK = re.compile(
     r"\b(technology|tech|data|legal|design|facilities|operations|it|ai|sales|product)\b", re.I)
+OPS_RE = re.compile(
+    r"supply chain|logistics|procurement|strategic sourcing|sourcing|purchasing|buyer|"
+    r"transportation|shipping|maritime|marine|terminal|operations|commercial supply|"
+    r"supply (&|and) trading|scheduling|distribution|warehouse|fulfillment", re.I)
 BANKING_WORDS = re.compile(r"investment banking|\bm&a\b|mergers|advisory|coverage|\bib\b", re.I)
 
 TRACKS = [
@@ -83,6 +87,8 @@ def track_of(title: str, text: str) -> str:
     t = (title or "").lower()
     if NON_FINANCE_STRONG.search(t):
         return "Non-finance"
+    if OPS_RE.search(t):
+        return "Operations / Supply Chain"
     # "Equities Trading Technology" is a tech seat; "Technology Investment Banking" is not.
     if re.search(r"\btechnology\b", t) and not BANKING_WORDS.search(t):
         return "Non-finance"

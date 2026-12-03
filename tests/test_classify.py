@@ -101,3 +101,14 @@ def test_new_tracks():
         j = {"title": t, "description": "", "location": "New York, NY", "company": "x"}
         classify(j)
         assert j["track"] == want, (t, j["track"])
+
+
+def test_ops_track():
+    from finder.classify import classify
+    for t in ["2027 Supply Chain & Logistics Interns", "Commercial Supply & Trading Intern (Summer 2027)",
+              "Strategic Sourcing Summer Intern (Fort Worth, TX) 2027", "Summer 2027 Bank Operations Intern"]:
+        j = {"title": t, "description": "", "location": "Fort Worth, TX", "company": "x"}
+        classify(j)
+        assert j["track"] == "Operations / Supply Chain", (t, j["track"])
+    j = {"title": "Supply Chain Software Engineer Intern 2027", "description": "", "location": "", "company": "x"}
+    classify(j); assert j["track"] == "Non-finance"

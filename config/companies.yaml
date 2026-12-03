@@ -86,6 +86,12 @@ companies:
   - {name: "BDO Capital Advisors", category: "Investment Banking", ats: oracle, host: ebqb.fa.us2.oraclecloud.com, site: CX_1001}
   - {name: "RBC Capital Markets", category: "Investment Banking", ats: workday, tenant: rbc, wd: wd3, site: RBCEARLYTALENT1}
 
+  # ---------- Energy, operations & supply chain ----------
+  - {name: "Phillips 66", category: "Operations / Supply Chain", ats: phenom, host: careers.phillips66.com}
+  - {name: "Chevron", category: "Operations / Supply Chain", ats: workday, tenant: chevron, wd: wd5, site: University}
+  - {name: "Alcon", category: "Operations / Supply Chain", ats: workday, tenant: alcon, wd: wd5, site: careers_alcon}
+  - {name: "CVS Health", category: "Operations / Supply Chain", ats: workday, tenant: cvshealth, wd: wd1, site: CVS_Health_Careers}
+
   # ---------- Private credit / investing ----------
   - {name: "State Street", category: "Private Credit / Investing", ats: workday, tenant: statestreet, wd: wd1, site: Global}
   - {name: "PGIM", category: "Private Credit / Investing", ats: workday, tenant: pru, wd: wd5, site: PGIM_Careers}
