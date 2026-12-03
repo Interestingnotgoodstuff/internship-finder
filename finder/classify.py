@@ -38,10 +38,14 @@ TRACKS = [
     ("Ratings", r"\bratings?\b|rating agency|credit ratings"),
     ("Private Credit / Lending", r"private credit|direct lending|private debt|leveraged (finance|lending)|lev ?fin|credit portfolio|private financing"),
     ("Commercial / Corporate Banking & Credit", r"corporate banking|commercial bank|commercial credit|credit analyst|credit risk|underwrit|middle market|enterprise credit|\bcredit\b"),
+    ("Corporate Finance / Corp Dev", r"corporate development|corp ?dev\b"),
     ("Investment Banking", r"investment banking|\bm&a\b|mergers|restructuring|capital markets|advisory|\bkbcm\b|\bib\b"),
     ("Equity Research", r"equity research|research analyst|investment research"),
     ("Private Equity / Investing", r"private equity|investment analyst|portfolio|asset management|investing|secondaries|infrastructure"),
     ("Markets / Trading", r"sales (and|&) trading|trading|global markets|commodit"),
+    ("Corporate Finance / Corp Dev", r"corporate (finance|development|strategy)|corp ?dev|treasury|fp&a|financial planning|financial analyst|office of the cfo|investor relations|controller"),
+    ("Real Estate", r"real estate|\bcre\b|reit"),
+    ("Financial Sales", r"institutional sales|sales associate|financial sales|client (coverage|relationship)|wealth management|private wealth|sales"),
 ]
 
 CITY_PATTERNS = [

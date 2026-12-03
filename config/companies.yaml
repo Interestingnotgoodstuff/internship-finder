@@ -69,6 +69,16 @@ companies:
   - {name: "Regions", category: "Commercial / Corporate Banking", ats: phenom, host: careers.regions.com}
   - {name: "U.S. Bank", category: "Commercial / Corporate Banking", ats: phenom, host: careers.usbank.com}
 
+  # ---------- Corporate finance / corp dev / fintech (NY + Chicago) ----------
+  - {name: "iCapital", category: "Corporate Finance", ats: greenhouse, token: icapitalnetwork}
+  - {name: "GCM Grosvenor", category: "Corporate Finance", ats: greenhouse, token: gcmgrosvenor}
+  - {name: "Robinhood", category: "Corporate Finance", ats: greenhouse, token: robinhood}
+  - {name: "Galaxy", category: "Corporate Finance", ats: greenhouse, token: galaxydigitalservices}
+  - {name: "TIAA / Nuveen", category: "Corporate Finance", ats: workday, tenant: tiaa, wd: wd1, site: Search}
+  - {name: "BNY", category: "Corporate Finance", ats: oracle, host: eofe.fa.us2.oraclecloud.com, site: CX_1001}
+  - {name: "DTCC", category: "Corporate Finance", ats: oracle, host: ebxr.fa.us2.oraclecloud.com, site: CX_1}
+  - {name: "Ally Financial", category: "Corporate Finance", ats: workday, tenant: ally, wd: wd1, site: Ally}
+
   # ---------- Private credit / investing ----------
   - {name: "State Street", category: "Private Credit / Investing", ats: workday, tenant: statestreet, wd: wd1, site: Global}
   - {name: "PGIM", category: "Private Credit / Investing", ats: workday, tenant: pru, wd: wd5, site: PGIM_Careers}

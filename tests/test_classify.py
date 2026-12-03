@@ -89,3 +89,15 @@ def test_associate_phd_offcycle_and_past_year_are_not_eligible():
 def test_underclass_titles_not_eligible():
     from finder.classify import eligibility
     assert eligibility("Commercial Credit Analyst Internship - Minneapolis, MN (Summer 2027)- Rising Juniors", "")[0] == "Not eligible"
+
+
+def test_new_tracks():
+    from finder.classify import classify
+    cases = {"Corporate Development Intern, Global M&A (2027)": "Corporate Finance / Corp Dev",
+             "Corporate Finance - Summer 2027 Intern": "Corporate Finance / Corp Dev",
+             "2027 Summer Intern - Commercial Real Estate": "Real Estate",
+             "2027 Investment Banking Summer Analyst - M&A": "Investment Banking"}
+    for t, want in cases.items():
+        j = {"title": t, "description": "", "location": "New York, NY", "company": "x"}
+        classify(j)
+        assert j["track"] == want, (t, j["track"])
