@@ -111,6 +111,32 @@ companies:
   # ---------- Energy / commodities ----------
   - {name: "Castleton Commodities", category: "Energy / Commodities", ats: workday, tenant: osv-cci, wd: wd1, site: CCICareers}
 
+  # ---------- Added Dec 9 from discovery (Greenhouse / Lever / Ashby) ----------
+  - {name: "Lincoln International", category: Banking, ats: greenhouse, token: lincolninternational}
+  - {name: "William Blair", category: Banking, ats: greenhouse, token: williamblair}
+  - {name: "Raine Group", category: Banking, ats: lever, slug: raine}
+  - {name: "Capital Farm Credit", category: "Commercial / Corporate Banking", ats: greenhouse, token: capitalfarmcredit}
+  - {name: "Antares Capital", category: "Private Credit / Investing", ats: ashby, org: antares}
+  - {name: "HPS Investment Partners", category: "Private Credit / Investing", ats: greenhouse, token: hpsinvestmentpartners}
+  - {name: "TPG", category: "Private Credit / Investing", ats: greenhouse, token: tpgcareers}
+  - {name: "Audax", category: "Private Credit / Investing", ats: greenhouse, token: audaxgroup}
+  - {name: "StepStone", category: "Private Credit / Investing", ats: greenhouse, token: stepstone}
+  - {name: "Adams Street", category: "Private Credit / Investing", ats: greenhouse, token: adamsstreetpartners}
+  - {name: "PitchBook", category: Ratings, ats: greenhouse, token: pitchbookdata}
+  - {name: "Forvis Mazars", category: "Accounting", ats: greenhouse, token: forvismazars}
+  - {name: "Stripe", category: "Corporate Finance", ats: greenhouse, token: stripe}
+  - {name: "Ramp", category: "Corporate Finance", ats: ashby, org: ramp}
+  - {name: "Brex", category: "Corporate Finance", ats: greenhouse, token: brex}
+  - {name: "Plaid", category: "Corporate Finance", ats: ashby, org: plaid}
+  - {name: "SoFi", category: "Corporate Finance", ats: greenhouse, token: sofi}
+  - {name: "Chime", category: "Corporate Finance", ats: greenhouse, token: chime}
+  - {name: "Affirm", category: "Corporate Finance", ats: greenhouse, token: affirm}
+  - {name: "Carta", category: "Corporate Finance", ats: greenhouse, token: carta}
+  - {name: "Virtu", category: "Markets / Trading", ats: greenhouse, token: virtu}
+  - {name: "Jane Street", category: "Markets / Trading", ats: greenhouse, token: janestreet}
+  - {name: "IMC Trading", category: "Markets / Trading", ats: greenhouse, token: imc}
+  - {name: "Nasdaq", category: "Markets / Trading", ats: greenhouse, token: nasdaq}
+
 # Firms we haven't pinned down yet. The "Discover job boards" workflow tries
 # common guesses for each one and reports which work. Copy any hit into the
 # list above.
