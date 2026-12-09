@@ -1,0 +1,255 @@
+# Firms to look for with the "Discover job boards" workflow (finder/discover2.py).
+# Add a name; optional slugs: [..] gives extra board-name guesses.
+firms:
+  # Investment banks and advisory
+  - {name: Jefferies, category: Banking}
+  - {name: Lazard, category: Banking}
+  - {name: Evercore, category: Banking}
+  - {name: Moelis, category: Banking, slugs: [moelis, moelisandcompany]}
+  - {name: Lincoln International, category: Banking, slugs: [lincolninternational, lincolninternationalllc]}
+  - {name: William Blair, category: Banking, slugs: [williamblair]}
+  - {name: Baird, category: Banking, slugs: [rwbaird, baird]}
+  - {name: Stifel, category: Banking}
+  - {name: Stephens, category: Banking, slugs: [stephens, stephensinc]}
+  - {name: Hilltop Holdings, category: Banking, slugs: [hilltop, hilltopholdings, hilltopsecurities]}
+  - {name: Perella Weinberg, category: Banking, slugs: [perellaweinbergpartners, pwp]}
+  - {name: Centerview, category: Banking, slugs: [centerviewpartners]}
+  - {name: Solomon Partners, category: Banking, slugs: [solomonpartners]}
+  - {name: Greenhill, category: Banking}
+  - {name: Cowen, category: Banking}
+  - {name: Oppenheimer, category: Banking}
+  - {name: KBW, category: Banking, slugs: [kbw]}
+  - {name: Janney Montgomery Scott, category: Banking, slugs: [janney]}
+  - {name: Truist Securities, category: Banking, slugs: [truist]}
+  - {name: Capstone Partners, category: Banking, slugs: [capstonepartners]}
+  - {name: Configure Partners, category: Banking, slugs: [configurepartners]}
+  - {name: Brown Gibbons Lang, category: Banking, slugs: [bgllc, browngibbonslang]}
+  - {name: Cassel Salpeter, category: Banking, slugs: [casselsalpeter]}
+  - {name: Kroll, category: Banking, slugs: [kroll]}
+  - {name: Duff & Phelps, category: Banking, slugs: [duffandphelps, kroll]}
+  - {name: Alvarez & Marsal, category: Banking, slugs: [alvarezandmarsal, alvarezmarsal]}
+  - {name: FTI Consulting, category: Banking, slugs: [fticonsulting, fti]}
+  - {name: Lazard Middle Market, category: Banking, slugs: [lazardmm]}
+  - {name: Tudor Pickering Holt, category: Banking, slugs: [tph, tudorpickeringholt]}
+  - {name: Simmons Energy, category: Banking}
+  - {name: Intrepid Partners, category: Banking}
+  - {name: Petrie Partners, category: Banking}
+  - {name: Raine Group, category: Banking, slugs: [raine, rainegroup]}
+  - {name: Moelis Australia, category: Banking, slugs: [moelisaustralia]}
+  - {name: Nomura, category: Banking}
+  - {name: Mizuho, category: Banking, slugs: [mizuho, mizuhoamericas]}
+  - {name: SMBC, category: Banking, slugs: [smbc, smbcgroup]}
+  - {name: BNP Paribas, category: Banking, slugs: [bnpparibas]}
+  - {name: Societe Generale, category: Banking, slugs: [socgen, societegenerale]}
+  - {name: Natixis, category: Banking}
+  - {name: Credit Agricole, category: Banking, slugs: [ca-cib, creditagricole]}
+  - {name: ING, category: Banking}
+  - {name: Deutsche Bank, category: Banking, slugs: [db, deutschebank]}
+  - {name: UBS, category: Banking}
+  - {name: HSBC, category: Banking}
+  - {name: Morgan Stanley, category: Banking, slugs: [ms, morganstanley]}
+  - {name: Bank of America, category: Banking, slugs: [bankofamerica, bofa, ghr]}
+  - {name: Scotiabank, category: Banking}
+  - {name: Northern Trust, category: Banking, slugs: [ntrs, northerntrust]}
+  # Commercial, corporate and regional banks
+  - {name: Comerica, category: "Commercial / Corporate Banking"}
+  - {name: Zions Bancorporation, category: "Commercial / Corporate Banking", slugs: [zionsbancorp, zions, amegy]}
+  - {name: Cadence Bank, category: "Commercial / Corporate Banking", slugs: [cadencebank, cadence]}
+  - {name: Prosperity Bank, category: "Commercial / Corporate Banking", slugs: [prosperitybank, prosperity]}
+  - {name: First Horizon, category: "Commercial / Corporate Banking", slugs: [firsthorizon]}
+  - {name: Synovus, category: "Commercial / Corporate Banking"}
+  - {name: Hancock Whitney, category: "Commercial / Corporate Banking", slugs: [hancockwhitney]}
+  - {name: BOK Financial, category: "Commercial / Corporate Banking", slugs: [bokf, bokfinancial]}
+  - {name: Fifth Third, category: "Commercial / Corporate Banking", slugs: [fifththird, "53"]}
+  - {name: PNC, category: "Commercial / Corporate Banking", slugs: [pnc]}
+  - {name: Huntington, category: "Commercial / Corporate Banking", slugs: [huntington]}
+  - {name: M&T Bank, category: "Commercial / Corporate Banking", slugs: [mtb, mandtbank]}
+  - {name: Associated Bank, category: "Commercial / Corporate Banking", slugs: [associatedbank]}
+  - {name: Old National, category: "Commercial / Corporate Banking", slugs: [oldnational]}
+  - {name: Webster Bank, category: "Commercial / Corporate Banking", slugs: [websterbank, webster]}
+  - {name: East West Bank, category: "Commercial / Corporate Banking", slugs: [eastwestbank]}
+  - {name: City National Bank, category: "Commercial / Corporate Banking", slugs: [cnb, citynationalbank]}
+  - {name: First Citizens, category: "Commercial / Corporate Banking", slugs: [firstcitizens]}
+  - {name: Pinnacle Financial, category: "Commercial / Corporate Banking", slugs: [pnfp, pinnacle]}
+  - {name: Independent Bank, category: "Commercial / Corporate Banking", slugs: [ibtx, independentbank]}
+  - {name: Veritex, category: "Commercial / Corporate Banking"}
+  - {name: Cullen/Frost, category: "Commercial / Corporate Banking", slugs: [frostbank]}
+  - {name: Woodforest, category: "Commercial / Corporate Banking", slugs: [woodforest]}
+  - {name: Amarillo National Bank, category: "Commercial / Corporate Banking", slugs: [anb]}
+  - {name: Arvest, category: "Commercial / Corporate Banking"}
+  - {name: UMB Financial, category: "Commercial / Corporate Banking", slugs: [umb]}
+  - {name: Commerce Bank, category: "Commercial / Corporate Banking", slugs: [commercebank]}
+  - {name: First Interstate, category: "Commercial / Corporate Banking", slugs: [firstinterstate]}
+  - {name: SouthState, category: "Commercial / Corporate Banking", slugs: [southstatebank, southstate]}
+  - {name: Valley National, category: "Commercial / Corporate Banking", slugs: [valley, valleybank]}
+  - {name: Silicon Valley Bank, category: "Commercial / Corporate Banking", slugs: [svb]}
+  - {name: CoBank, category: "Commercial / Corporate Banking"}
+  - {name: Farm Credit, category: "Commercial / Corporate Banking", slugs: [farmcredit, capitalfarmcredit]}
+  - {name: Discover Financial, category: "Commercial / Corporate Banking", slugs: [discover]}
+  - {name: Synchrony, category: "Commercial / Corporate Banking"}
+  - {name: American Express, category: "Corporate Finance", slugs: [aexp, americanexpress]}
+  - {name: USAA, category: "Commercial / Corporate Banking"}
+  - {name: Charles Schwab, category: "Financial Sales", slugs: [schwab]}
+  - {name: Fidelity, category: "Financial Sales", slugs: [fmr, fidelity]}
+  - {name: Vanguard, category: "Financial Sales"}
+  - {name: Edward Jones, category: "Financial Sales", slugs: [edwardjones, jones]}
+  - {name: Ameriprise, category: "Financial Sales"}
+  - {name: LPL Financial, category: "Financial Sales", slugs: [lpl]}
+  # Private credit, asset management, PE
+  - {name: Golub Capital, category: "Private Credit / Investing", slugs: [golubcapital, golub]}
+  - {name: Antares Capital, category: "Private Credit / Investing", slugs: [antarescapital, antares]}
+  - {name: Monroe Capital, category: "Private Credit / Investing", slugs: [monroecapital]}
+  - {name: Twin Brook, category: "Private Credit / Investing", slugs: [twinbrook]}
+  - {name: Sixth Street, category: "Private Credit / Investing", slugs: [sixthstreet]}
+  - {name: Ares Management, category: "Private Credit / Investing", slugs: [aresmgmt, aresmanagement, ares]}
+  - {name: Blue Owl, category: "Private Credit / Investing", slugs: [blueowl]}
+  - {name: HPS Investment Partners, category: "Private Credit / Investing", slugs: [hpsinvestmentpartners, hps]}
+  - {name: KKR, category: "Private Credit / Investing"}
+  - {name: Carlyle, category: "Private Credit / Investing", slugs: [carlyle, thecarlylegroup]}
+  - {name: TPG, category: "Private Credit / Investing"}
+  - {name: Oaktree, category: "Private Credit / Investing", slugs: [oaktree, oaktreecapital]}
+  - {name: Churchill Asset Management, category: "Private Credit / Investing", slugs: [churchill, nuveen]}
+  - {name: Fortress, category: "Private Credit / Investing", slugs: [fortress, fortressinvestmentgroup]}
+  - {name: Cerberus, category: "Private Credit / Investing"}
+  - {name: Benefit Street Partners, category: "Private Credit / Investing", slugs: [benefitstreetpartners]}
+  - {name: Owl Rock, category: "Private Credit / Investing", slugs: [owlrock]}
+  - {name: Brightwood Capital, category: "Private Credit / Investing", slugs: [brightwood]}
+  - {name: Audax, category: "Private Credit / Investing", slugs: [audaxgroup, audax]}
+  - {name: Hercules Capital, category: "Private Credit / Investing", slugs: [herculescapital]}
+  - {name: Main Street Capital, category: "Private Credit / Investing", slugs: [mainstreetcapital]}
+  - {name: Capital Southwest, category: "Private Credit / Investing", slugs: [capitalsouthwest]}
+  - {name: PIMCO, category: "Private Credit / Investing"}
+  - {name: BlackRock, category: "Private Credit / Investing"}
+  - {name: Invesco, category: "Private Credit / Investing"}
+  - {name: T. Rowe Price, category: "Private Credit / Investing", slugs: [troweprice]}
+  - {name: Franklin Templeton, category: "Private Credit / Investing", slugs: [franklintempleton]}
+  - {name: Neuberger Berman, category: "Private Credit / Investing", slugs: [nb, neubergerberman]}
+  - {name: AllianceBernstein, category: "Private Credit / Investing", slugs: [alliancebernstein, ab]}
+  - {name: MFS, category: "Private Credit / Investing", slugs: [mfs]}
+  - {name: Voya, category: "Private Credit / Investing"}
+  - {name: Principal Financial, category: "Private Credit / Investing", slugs: [principal]}
+  - {name: Hamilton Lane, category: "Private Credit / Investing", slugs: [hamiltonlane]}
+  - {name: StepStone, category: "Private Credit / Investing", slugs: [stepstonegroup, stepstone]}
+  - {name: Adams Street, category: "Private Credit / Investing", slugs: [adamsstreetpartners]}
+  - {name: Hunt Companies, category: "Real Estate", slugs: [huntcompanies]}
+  # Ratings and data
+  - {name: Moody's, category: Ratings, slugs: [moodys]}
+  - {name: Fitch Ratings, category: Ratings, slugs: [fitch, fitchratings, fitchgroup]}
+  - {name: Morningstar, category: Ratings, slugs: [morningstar]}
+  - {name: MSCI, category: Ratings}
+  - {name: FactSet, category: Ratings}
+  - {name: PitchBook, category: Ratings, slugs: [pitchbookdata, pitchbook]}
+  - {name: Bloomberg, category: Ratings}
+  # Real estate
+  - {name: CBRE, category: "Real Estate"}
+  - {name: Cushman & Wakefield, category: "Real Estate", slugs: [cushmanwakefield, cw]}
+  - {name: Newmark, category: "Real Estate"}
+  - {name: Walker & Dunlop, category: "Real Estate", slugs: [walkerdunlop]}
+  - {name: Berkadia, category: "Real Estate"}
+  - {name: Colliers, category: "Real Estate"}
+  - {name: Greystone, category: "Real Estate"}
+  - {name: Eastdil Secured, category: "Real Estate", slugs: [eastdil]}
+  - {name: Hines, category: "Real Estate"}
+  - {name: Prologis, category: "Real Estate"}
+  - {name: Starwood Capital, category: "Real Estate", slugs: [starwoodcapital]}
+  - {name: Trammell Crow, category: "Real Estate", slugs: [trammellcrow]}
+  - {name: Lument, category: "Real Estate"}
+  # Insurance
+  - {name: AIG, category: Insurance}
+  - {name: Chubb, category: Insurance}
+  - {name: Travelers, category: Insurance}
+  - {name: Liberty Mutual, category: Insurance, slugs: [libertymutual]}
+  - {name: Nationwide, category: Insurance}
+  - {name: MetLife, category: Insurance}
+  - {name: Prudential, category: Insurance, slugs: [pru]}
+  - {name: New York Life, category: Insurance, slugs: [newyorklife]}
+  - {name: MassMutual, category: Insurance}
+  - {name: Aon, category: Insurance}
+  - {name: WTW, category: Insurance, slugs: [wtw, willistowerswatson]}
+  - {name: Gallagher, category: Insurance, slugs: [ajg, gallagher]}
+  - {name: Lockton, category: Insurance}
+  # Accounting and advisory
+  - {name: Deloitte, category: "Accounting"}
+  - {name: PwC, category: "Accounting", slugs: [pwc]}
+  - {name: EY, category: "Accounting", slugs: [ey]}
+  - {name: KPMG, category: "Accounting"}
+  - {name: Grant Thornton, category: "Accounting", slugs: [grantthornton]}
+  - {name: RSM, category: "Accounting", slugs: [rsm, rsmus]}
+  - {name: Crowe, category: "Accounting"}
+  - {name: Forvis Mazars, category: "Accounting", slugs: [forvis, forvismazars]}
+  - {name: Baker Tilly, category: "Accounting", slugs: [bakertilly]}
+  - {name: CohnReznick, category: "Accounting"}
+  - {name: Weaver, category: "Accounting", slugs: [weaver, weaverllp]}
+  - {name: Houlihan Capital, category: "Accounting", slugs: [houlihancapital]}
+  - {name: Mercer Capital, category: Banking, slugs: [mercercapital]}
+  # Corporate finance at energy, utility, logistics and Texas companies
+  - {name: AEP, category: "Corporate Finance", slugs: [aep]}
+  - {name: Exxon Mobil, category: "Corporate Finance", slugs: [exxonmobil]}
+  - {name: ConocoPhillips, category: "Corporate Finance", slugs: [conocophillips]}
+  - {name: Shell, category: "Corporate Finance"}
+  - {name: BP, category: "Corporate Finance"}
+  - {name: Valero, category: "Corporate Finance"}
+  - {name: Marathon Petroleum, category: "Corporate Finance", slugs: [mpc, marathonpetroleum]}
+  - {name: Cheniere, category: "Corporate Finance"}
+  - {name: Kinder Morgan, category: "Corporate Finance", slugs: [kindermorgan]}
+  - {name: Enterprise Products, category: "Corporate Finance", slugs: [enterpriseproducts, eprod]}
+  - {name: Energy Transfer, category: "Corporate Finance", slugs: [energytransfer]}
+  - {name: Plains All American, category: "Corporate Finance", slugs: [plains, paalp]}
+  - {name: Targa Resources, category: "Corporate Finance", slugs: [targa, targaresources]}
+  - {name: Williams Companies, category: "Corporate Finance", slugs: [williams]}
+  - {name: Occidental, category: "Corporate Finance", slugs: [oxy]}
+  - {name: EOG Resources, category: "Corporate Finance", slugs: [eog, eogresources]}
+  - {name: NRG Energy, category: "Corporate Finance", slugs: [nrg]}
+  - {name: Vistra, category: "Corporate Finance"}
+  - {name: CenterPoint Energy, category: "Corporate Finance", slugs: [centerpointenergy, centerpoint]}
+  - {name: Entergy, category: "Corporate Finance"}
+  - {name: Oncor, category: "Corporate Finance"}
+  - {name: NextEra Energy, category: "Corporate Finance", slugs: [nexteraenergy, nee]}
+  - {name: Duke Energy, category: "Corporate Finance", slugs: [dukeenergy]}
+  - {name: Southern Company, category: "Corporate Finance", slugs: [southernco]}
+  - {name: Dominion Energy, category: "Corporate Finance", slugs: [dominionenergy]}
+  - {name: Halliburton, category: "Corporate Finance"}
+  - {name: SLB, category: "Corporate Finance", slugs: [slb]}
+  - {name: Baker Hughes, category: "Corporate Finance", slugs: [bakerhughes]}
+  - {name: Sysco, category: "Corporate Finance"}
+  - {name: Waste Management, category: "Corporate Finance", slugs: [wm]}
+  - {name: American Airlines, category: "Corporate Finance", slugs: [aa]}
+  - {name: Southwest Airlines, category: "Corporate Finance", slugs: [southwestairlines, swa]}
+  - {name: AT&T, category: "Corporate Finance", slugs: [att]}
+  - {name: Texas Instruments, category: "Corporate Finance", slugs: [ti]}
+  - {name: Dell, category: "Corporate Finance"}
+  - {name: Toyota North America, category: "Corporate Finance", slugs: [toyota]}
+  - {name: H-E-B, category: "Corporate Finance", slugs: [heb]}
+  - {name: Kimberly-Clark, category: "Corporate Finance", slugs: [kimberlyclark]}
+  - {name: McKesson, category: "Corporate Finance"}
+  - {name: Tenet Healthcare, category: "Corporate Finance", slugs: [tenet]}
+  - {name: C.H. Robinson, category: "Operations / Supply Chain", slugs: [chrobinson]}
+  - {name: J.B. Hunt, category: "Operations / Supply Chain", slugs: [jbhunt]}
+  - {name: Maersk, category: "Operations / Supply Chain"}
+  - {name: Trafigura, category: "Markets / Trading"}
+  - {name: Vitol, category: "Markets / Trading"}
+  - {name: Mercuria, category: "Markets / Trading"}
+  - {name: Macquarie, category: "Markets / Trading"}
+  # Fintech and finance-heavy tech
+  - {name: Stripe, category: "Corporate Finance"}
+  - {name: Ramp, category: "Corporate Finance"}
+  - {name: Brex, category: "Corporate Finance"}
+  - {name: Plaid, category: "Corporate Finance"}
+  - {name: SoFi, category: "Corporate Finance"}
+  - {name: Chime, category: "Corporate Finance"}
+  - {name: Affirm, category: "Corporate Finance"}
+  - {name: Carta, category: "Corporate Finance"}
+  - {name: Addepar, category: "Corporate Finance"}
+  - {name: Tradeweb, category: "Markets / Trading"}
+  - {name: Virtu, category: "Markets / Trading", slugs: [virtu, virtufinancial]}
+  - {name: Citadel, category: "Markets / Trading", slugs: [citadel, citadelsecurities]}
+  - {name: Jane Street, category: "Markets / Trading", slugs: [janestreet]}
+  - {name: Susquehanna, category: "Markets / Trading", slugs: [sig, susquehanna]}
+  - {name: DRW, category: "Markets / Trading"}
+  - {name: Optiver, category: "Markets / Trading"}
+  - {name: IMC Trading, category: "Markets / Trading", slugs: [imc, imctrading]}
+  - {name: CME Group, category: "Markets / Trading", slugs: [cmegroup]}
+  - {name: Cboe, category: "Markets / Trading"}
+  - {name: Nasdaq, category: "Markets / Trading"}
+  - {name: ICE, category: "Markets / Trading", slugs: [ice, intercontinentalexchange]}
+  - {name: Federal Reserve Bank of Dallas, category: "Markets / Trading", slugs: [frbdallas, dallasfed, rb]}

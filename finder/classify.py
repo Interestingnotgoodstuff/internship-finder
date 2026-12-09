@@ -27,11 +27,22 @@ INTERN_TITLE = re.compile(
 # STRONG words win even if the title also mentions a finance word
 # ("Ratings Multimedia Intern"); WEAK words only count when no finance word
 # is present ("Technology Investment Banking" stays Investment Banking).
-NON_FINANCE_STRONG = re.compile(
+# Always a tech/engineering seat, whatever else the title says.
+NON_FINANCE_HARD = re.compile(
     r"\b(software|engineer(ing)?|developer|data scien\w*|machine learning|cyber\w*|"
-    r"multimedia|graphic|human resources|marketing|communications|ux|nurs\w*|pharmac\w*)\b", re.I)
+    r"site reliability|petroleum|architecture|ux|ui)\b", re.I)
+# Non-finance unless the title also has a clear finance word
+# ("Pharmacy Financial Intern" is finance; "Pharmacy Strategy Intern" is not).
+NON_FINANCE_STRONG = re.compile(
+    r"\b(multimedia|graphic|human resources|people partner|marketing|communications|nurs\w*|"
+    r"pharmac\w*|legal|law|brand|creative|design|safety|earth science|government affairs|"
+    r"external affairs|corporate affairs)\b", re.I)
+FINANCE_WORD = re.compile(
+    r"financ\w*|account\w*|credit|treasur\w*|\brisk\b|audit|\btax\b|liquidity|banking|investment|"
+    r"capital|wealth|lending|underwrit\w*|fp&a|valuation|\bindex\b|equity|m&a|portfolio|"
+    r"\bfund\b|asset|actuar\w*|insurance|real estate|\bcfo\b|controller", re.I)
 NON_FINANCE_WEAK = re.compile(
-    r"\b(technology|tech|data|legal|design|facilities|operations|it|ai|sales|product)\b", re.I)
+    r"\b(technology|tech|data|facilities|it|ai|product)\b", re.I)
 OPS_RE = re.compile(
     r"supply chain|logistics|procurement|strategic sourcing|sourcing|purchasing|buyer|"
     r"transportation|shipping|maritime|marine|terminal|operations|commercial supply|"
@@ -47,8 +58,12 @@ TRACKS = [
     ("Equity Research", r"equity research|research analyst|investment research"),
     ("Private Equity / Investing", r"private equity|investment analyst|portfolio|asset management|investing|secondaries|infrastructure"),
     ("Markets / Trading", r"sales (and|&) trading|trading|global markets|commodit"),
-    ("Corporate Finance / Corp Dev", r"corporate (finance|development|strategy)|corp ?dev|treasury|fp&a|financial planning|financial analyst|office of the cfo|investor relations|controller"),
+    ("Corporate Finance / Corp Dev", r"corporate (finance|development|strategy)|corp ?dev|treasury|fp&a|financial planning|financial analyst|office of the cfo|investor relations|finance (and|&) strategy|\bfinance\b|liquidity|\bcoo\b|business transformation|strategy"),
     ("Real Estate", r"real estate|\bcre\b|reit"),
+    ("Accounting / Tax / Audit", r"accounting|accountant|\btax\b|audit|assurance|attestation|transfer pricing|controller"),
+    ("Risk / Compliance", r"\brisk\b|compliance|regulatory|anti-money|\baml\b|\bkyc\b|fraud"),
+    ("Insurance", r"insurance|actuar\w*|underwriting|reinsurance|claims|benefits|rewards|placement"),
+    ("Retail / Consumer Banking", r"retail bank|consumer bank|branch|business banking|auto finance|consumer analyst|personal banking|small business"),
     ("Financial Sales", r"institutional sales|sales associate|financial sales|client (coverage|relationship)|wealth management|private wealth|sales"),
 ]
 
@@ -85,7 +100,9 @@ def is_internship_title(title: str) -> bool:
 
 def track_of(title: str, text: str) -> str:
     t = (title or "").lower()
-    if NON_FINANCE_STRONG.search(t):
+    if NON_FINANCE_HARD.search(t):
+        return "Non-finance"
+    if NON_FINANCE_STRONG.search(t) and not FINANCE_WORD.search(t):
         return "Non-finance"
     if OPS_RE.search(t):
         return "Operations / Supply Chain"
