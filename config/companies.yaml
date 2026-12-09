@@ -22,6 +22,9 @@
 # and run the "Discover job boards" workflow; it will test guesses for you.
 
 companies:
+  # ---------- Job-list aggregators (many employers each) ----------
+  - {name: "SimplifyJobs list", category: "Aggregator", ats: simplify}
+  - {name: "Adzuna job boards", category: "Aggregator", ats: adzuna}
   # ---------- Ratings agencies ----------
   - {name: "S&P Global", category: Ratings, ats: workday, tenant: spgi, wd: wd5, site: SPGI_Careers}
 

@@ -14,14 +14,14 @@ concurrency:
 
 jobs:
   # Each shard runs on its own GitHub machine (its own IP address), so job
-  # boards that rate-limit by address see only an eighth of the traffic.
+  # boards that rate-limit by address see only a sixteenth of the traffic.
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -29,7 +29,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Fetch shard ${{ matrix.shard }}
-        run: python -m finder.main --shard ${{ matrix.shard }} --shards 8
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: python -m finder.main --shard ${{ matrix.shard }} --shards 16
       - uses: actions/upload-artifact@v5
         with:
           name: raw-${{ matrix.shard }}

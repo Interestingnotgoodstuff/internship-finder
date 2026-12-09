@@ -428,6 +428,98 @@ def _ym(s: str) -> str:
         return s
 
 
+# ------------------------------------------------- job-list aggregators
+# These pull postings from many employers at once. Each job keeps its real
+# employer in "company"; the board entry in companies.yaml is just the source.
+AGG_FINANCE = re.compile(
+    r"financ|bank|credit|invest|capital|account|treasur|fp&a|wealth|equity|lending|\brisk\b|audit|"
+    r"\btax\b|insur|real estate|m&a|trading|trader|quant|analyst|underwrit|valuation|portfolio|"
+    r"asset|fund|markets|commodit|economic|actuar|controller|merger|advisory|leveraged", re.I)
+
+
+def fetch_simplify(c: dict, title_prefilter=None, **_) -> list[dict]:
+    """SimplifyJobs' public Summer 2027 internship list (mostly tech, some finance/quant)."""
+    url = c.get("url") or ("https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/"
+                           "dev/.github/scripts/listings.json")
+    r = SESSION.get(url, timeout=60)
+    r.raise_for_status()
+    out = []
+    for x in r.json():
+        if not x.get("active") or not x.get("is_visible", True):
+            continue
+        terms = " ".join(x.get("terms") or [])
+        if "2027" not in terms or "summer" not in terms.lower():
+            continue
+        title = x.get("title", "")
+        if not (x.get("category") == "Quant" or AGG_FINANCE.search(title)):
+            continue
+        if title_prefilter and not title_prefilter(title + " intern"):
+            continue
+        out.append({
+            "id": f"simplify:{x.get('id')}",
+            "company": x.get("company_name", ""),
+            "category": x.get("category", ""),
+            "title": title if re.search(r"intern|summer", title, re.I) else f"{title} (Summer 2027 Intern)",
+            "location": "; ".join(x.get("locations") or []),
+            "url": x.get("url", ""),
+            "posted": time.strftime("%Y-%m-%d", time.gmtime(x.get("date_posted") or 0)),
+            "description": f"Summer 2027 internship. Listed on SimplifyJobs. Terms: {terms}.",
+            "source": "SimplifyJobs list",
+        })
+    return out
+
+
+ADZUNA_QUERIES = [
+    "finance intern", "finance internship 2027", "summer analyst", "investment banking intern",
+    "corporate banking intern", "commercial banking intern", "credit analyst intern",
+    "financial analyst intern", "treasury intern", "fp&a intern", "corporate finance intern",
+    "accounting intern", "private equity intern", "real estate finance intern", "wealth management intern",
+    "capital markets intern", "risk analyst intern", "leveraged finance intern", "audit intern", "tax intern",
+]
+
+
+def fetch_adzuna(c: dict, title_prefilter=None, **_) -> list[dict]:
+    """Adzuna job-search API (indexes most US job boards). Needs free keys from
+    developer.adzuna.com saved as repo secrets ADZUNA_APP_ID and ADZUNA_APP_KEY."""
+    import os
+    app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
+    if not app_id or not app_key:
+        raise RuntimeError("No Adzuna keys set (add ADZUNA_APP_ID and ADZUNA_APP_KEY secrets to turn this on)")
+    seen: dict[str, dict] = {}
+    for q in c.get("queries") or ADZUNA_QUERIES:
+        for page in range(1, (c.get("pages") or 3) + 1):
+            r = SESSION.get(f"https://api.adzuna.com/v1/api/jobs/us/search/{page}", timeout=TIMEOUT, params={
+                "app_id": app_id, "app_key": app_key, "results_per_page": 50, "what": q,
+                "max_days_old": c.get("max_days_old", 60), "content-type": "application/json"})
+            if r.status_code == 429:
+                time.sleep(10)
+                continue
+            r.raise_for_status()
+            res = r.json().get("results") or []
+            for x in res:
+                title = x.get("title", "")
+                if title_prefilter and not title_prefilter(title):
+                    continue
+                if not AGG_FINANCE.search(title + " " + (x.get("category") or {}).get("label", "")):
+                    continue
+                jid = f"adzuna:{x.get('id')}"
+                seen[jid] = {
+                    "id": jid,
+                    "company": (x.get("company") or {}).get("display_name", "") or "Unknown",
+                    "category": (x.get("category") or {}).get("label", ""),
+                    "title": html.unescape(_TAG.sub("", title)),
+                    "location": (x.get("location") or {}).get("display_name", ""),
+                    "url": x.get("redirect_url", ""),
+                    "posted": (x.get("created") or "")[:10],
+                    "description": html_to_text(x.get("description")),
+                    "source": "Adzuna (job boards)",
+                }
+            if len(res) < 50:
+                break
+            time.sleep(1)
+    return list(seen.values())
+
+
 FETCHERS = {
     "workday": fetch_workday,
     "greenhouse": fetch_greenhouse,
@@ -437,6 +529,8 @@ FETCHERS = {
     "radancy": fetch_radancy,
     "oracle": fetch_oracle,
     "goldman": fetch_goldman,
+    "simplify": fetch_simplify,
+    "adzuna": fetch_adzuna,
 }
 
 

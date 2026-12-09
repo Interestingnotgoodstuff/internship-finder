@@ -173,12 +173,23 @@ def run(demo: bool = False, from_raw: bool = False) -> dict:
                 continue
             C.classify(j)
             j["us"] = is_us(j.get("location", ""))
+            j["board"] = c["name"]
             found[j["id"]] = j
             kept += 1
         health.append({"company": c["name"], "ats": c.get("ats"), "ok": err is None,
                        "internships": kept, "error": err or ""})
         print(f"{'OK ' if err is None else 'ERR'} {c['name']:<32} {kept:>3} internships"
               + (f"  ({err})" if err else ""), flush=True)
+
+    # Aggregator copies of a posting we already have straight from the firm's board.
+    def _norm(x: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", (x or "").lower())
+    direct = {(_norm(j["company"])[:12], _norm(j["title"])[:40]) for j in found.values()
+              if j.get("board") == j.get("company") or j.get("source") not in ("SimplifyJobs list", "Adzuna (job boards)")}
+    for jid in [k for k, j in found.items() if j.get("source") in ("SimplifyJobs list", "Adzuna (job boards)")]:
+        j = found[jid]
+        if (_norm(j["company"])[:12], _norm(j["title"])[:40]) in direct:
+            del found[jid]
 
     # Merge with history so we know what's new and what disappeared.
     prev = state.get("jobs", {})
@@ -197,7 +208,7 @@ def run(demo: bool = False, from_raw: bool = False) -> dict:
     for jid, old in prev.items():
         if jid in merged:
             continue
-        if old.get("company") in failed:          # board was down; don't call it closed
+        if old.get("board", old.get("company")) in failed:          # board was down; don't call it closed
             merged[jid] = old
             continue
         if old.get("last_seen", today) >= cutoff:
