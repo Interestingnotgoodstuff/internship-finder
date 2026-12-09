@@ -437,6 +437,12 @@ AGG_FINANCE = re.compile(
     r"asset|fund|markets|commodit|economic|actuar|controller|merger|advisory|leveraged", re.I)
 
 
+SIMPLIFY_FINANCE = re.compile(
+    r"financ|bank|credit|invest|capital|account|treasur|fp&a|wealth|equity|lending|\brisk\b|audit|"
+    r"\btax\b|insur|real estate|m&a|trading|trader|\bquant|underwrit|valuation|portfolio|"
+    r"asset|\bfund|markets|commodit|economic|actuar|controller|merger|advisory|leveraged|index", re.I)
+
+
 def fetch_simplify(c: dict, title_prefilter=None, **_) -> list[dict]:
     """SimplifyJobs' public Summer 2027 internship list (mostly tech, some finance/quant)."""
     url = c.get("url") or ("https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/"
@@ -451,7 +457,9 @@ def fetch_simplify(c: dict, title_prefilter=None, **_) -> list[dict]:
         if "2027" not in terms or "summer" not in terms.lower():
             continue
         title = x.get("title", "")
-        if not (x.get("category") == "Quant" or AGG_FINANCE.search(title)):
+        if re.search(r"software|engineer|developer|quantum|machine learning|data scien", title, re.I):
+            continue
+        if not (x.get("category") == "Quant" or SIMPLIFY_FINANCE.search(title)):
             continue
         if title_prefilter and not title_prefilter(title + " intern"):
             continue

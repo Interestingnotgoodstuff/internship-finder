@@ -36,7 +36,7 @@ NON_FINANCE_HARD = re.compile(
 NON_FINANCE_STRONG = re.compile(
     r"\b(multimedia|graphic|human resources|people partner|marketing|communications|nurs\w*|"
     r"pharmac\w*|legal|law|brand|creative|design|safety|earth science|government affairs|"
-    r"external affairs|corporate affairs)\b", re.I)
+    r"external affairs|corporate affairs|store management|retail store|pharmacy technician)\b", re.I)
 FINANCE_WORD = re.compile(
     r"financ\w*|account\w*|credit|treasur\w*|\brisk\b|audit|\btax\b|liquidity|banking|investment|"
     r"capital|wealth|lending|underwrit\w*|fp&a|valuation|\bindex\b|equity|m&a|portfolio|"
@@ -57,7 +57,7 @@ TRACKS = [
     ("Investment Banking", r"investment banking|\bm&a\b|mergers|restructuring|capital markets|advisory|\bkbcm\b|\bib\b"),
     ("Equity Research", r"equity research|research analyst|investment research"),
     ("Private Equity / Investing", r"private equity|investment analyst|portfolio|asset management|investing|secondaries|infrastructure"),
-    ("Markets / Trading", r"sales (and|&) trading|trading|global markets|commodit"),
+    ("Markets / Trading", r"sales (and|&) trading|trading|trader|global markets|commodit|\bquant(itative)?\b|\bstrats?\b|electricity|natural gas|emerging markets"),
     ("Corporate Finance / Corp Dev", r"corporate (finance|development|strategy)|corp ?dev|treasury|fp&a|financial planning|financial analyst|office of the cfo|investor relations|finance (and|&) strategy|\bfinance\b|liquidity|\bcoo\b|business transformation|strategy"),
     ("Real Estate", r"real estate|\bcre\b|reit"),
     ("Accounting / Tax / Audit", r"accounting|accountant|\btax\b|audit|assurance|attestation|transfer pricing|controller"),

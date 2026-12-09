@@ -209,6 +209,8 @@ def run(demo: bool = False, from_raw: bool = False) -> dict:
         if jid in merged:
             continue
         if old.get("board", old.get("company")) in failed:          # board was down; don't call it closed
+            if old.get("status") == "Open":
+                C.classify(old)                                    # pick up rule changes
             merged[jid] = old
             continue
         if old.get("last_seen", today) >= cutoff:
