@@ -136,6 +136,7 @@ companies:
   - {name: "Jane Street", category: "Markets / Trading", ats: greenhouse, token: janestreet}
   - {name: "IMC Trading", category: "Markets / Trading", ats: greenhouse, token: imc}
   - {name: "Nasdaq", category: "Markets / Trading", ats: greenhouse, token: nasdaq}
+  - {name: "Capital Southwest", category: "Private Credit / Investing", ats: greenhouse, token: cswc}
 
 # Firms we haven't pinned down yet. The "Discover job boards" workflow tries
 # common guesses for each one and reports which work. Copy any hit into the
